@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Process Manual</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">📘 CS Manual</div>
+  <div class="search-box">
+    <input type="search" id="search-input" placeholder="Search articles...">
+  </div>
+  <button class="btn btn-primary" id="add-article-btn">+ Add Article</button>
+</header>
+
+<!-- Container -->
+<div class="container">
+  
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav id="sidebar-nav">
+      <!-- Built by JavaScript -->
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    
+    <!-- Home Page: Articles List -->
+    <div class="page active" id="page-home">
+      <div class="article-header">
+        <h1>Customer Service Procedures</h1>
+      </div>
+      <div class="article-grid" id="articles-grid">
+        <!-- Built by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Article View Page -->
+    <div class="page" id="page-article">
+      <div id="article-content">
+        <!-- Built by JavaScript -->
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Add Article Modal -->
+<div class="modal" id="add-article-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">Add New Article</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    
+    <form id="article-form" onsubmit="event.preventDefault(); saveArticle();">
+      
+      <div class="form-group">
+        <label for="article-title">Article Title *</label>
+        <input type="text" id="article-title" name="title" required placeholder="e.g., Handling Refund Requests">
+      </div>
+      
+      <div class="form-group">
+        <label for="article-category">Category *</label>
+        <select id="article-category" name="category" required>
+          <option value="paypal">PayPal</option>
+          <option value="credit">Credit Card & iDEAL</option>
+          <option value="general">General Questions</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="article-tags">Tags (comma-separated)</label>
+        <input type="text" id="article-tags" name="tags" placeholder="e.g., refund, payment, dispute">
+      </div>
+      
+      <div class="form-group">
+        <label for="article-steps">Steps (one per line) *</label>
+        <textarea id="article-steps" name="steps" required placeholder="Step 1: Check the customer's order status&#10;Step 2: Verify payment method&#10;Step 3: Process refund"></textarea>
+        <small style="color:var(--text-light);font-size:0.8rem">For advanced articles with decisions/branches, edit the data/articles.js file directly</small>
+      </div>
+      
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Article</button>
+      </div>
+      
+    </form>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="data/articles.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
